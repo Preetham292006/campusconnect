@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mechanical Engineering — B.E / B.Tech — Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.course-card{max-width:900px;margin:28px auto;padding:24px;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px}</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎓 Campus Connect</h1>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/all">All Colleges</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-card">
+    <a id="back-link" href="/course/be" class="btn-link">← Back to B.E / B.Tech</a>
+    <h1>Mechanical Engineering</h1>
+    <p style="color:var(--text-light);">Mechanical Engineering covers machine design, manufacturing, thermodynamics, materials, and industrial automation.</p>
+
+    <h2>Placement Highlights</h2>
+    <p id="placement-rate"><strong>Placement Rate (typical):</strong> 70%–90% depending on institute</p>
+    <p id="packages"><strong>Average Package:</strong> ₹3.5 LPA — ₹8 LPA<br><strong>Highest Package:</strong> ₹12 LPA — ₹26 LPA</p>
+
+    <h2>Top Recruiting Companies</h2>
+    <ul id="top-companies">
+      <li>Bosch</li>
+      <li>Tata Motors</li>
+      <li>Maruti Suzuki</li>
+      <li>L&amp;T</li>
+      <li>Mahindra &amp; Mahindra</li>
+    </ul>
+
+    <h2>Career Opportunities</h2>
+    <ul>
+      <li>Design / Product Engineer</li>
+      <li>Manufacturing &amp; Process Engineer</li>
+      <li>Quality &amp; Reliability Engineer</li>
+      <li>Thermal / R&amp;D Engineer</li>
+      <li>Higher studies in robotics, aerospace, or automotive</li>
+    </ul>
+  </main>
+
+  <footer><small>© 2025 Campus Connect</small></footer>
+
+  <script src="/api.js"></script>
+  <script src="/back.js"></script>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'college' && parts[1]) {
+        const rank = parts[1];
+        document.getElementById('back-link').href = '/college/' + encodeURIComponent(rank);
+        const p = await window.CampusAPI.getPlacementsByRank(rank).catch(() => null);
+        const mech = p && p.bySpecialization && (p.bySpecialization.mech || p.bySpecialization.mechanical);
+        if (mech) {
+          if (mech.avgPackage || mech.highestPackage) {
+            document.getElementById('packages').innerHTML = `<strong>Average Package:</strong> ${mech.avgPackage || 'N/A'}<br><strong>Highest Package:</strong> ${mech.highestPackage || 'N/A'}`;
+          }
+          if (Array.isArray(mech.topRecruiters) && mech.topRecruiters.length) {
+            document.getElementById('top-companies').innerHTML = mech.topRecruiters.map((x) => `<li>${x}</li>`).join('');
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

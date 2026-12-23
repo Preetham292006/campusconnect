@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CSE — B.E / B.Tech — Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.course-card{max-width:900px;margin:28px auto;padding:24px;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px}</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎓 Campus Connect</h1>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/all">All Colleges</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-card">
+    <a id="back-link" href="/course/be" class="btn-link">← Back to B.E / B.Tech</a>
+    <h1>Computer Science &amp; Engineering (CSE)</h1>
+    <p style="color:var(--text-light);">CSE covers algorithms, programming, operating systems, databases, networking, AI/ML, and modern software engineering.</p>
+
+    <h2>Placement Highlights</h2>
+    <p id="placement-rate"><strong>Placement Rate (typical):</strong> 85%–98% across top Telangana colleges</p>
+    <p id="packages"><strong>Average Package:</strong> ₹6 LPA — ₹22+ LPA<br><strong>Highest Package:</strong> ₹30 LPA — ₹85+ LPA (top institutes)</p>
+
+    <h2>Top Recruiting Companies</h2>
+    <ul id="top-companies">
+      <li>Google</li>
+      <li>Microsoft</li>
+      <li>Amazon</li>
+      <li>Qualcomm</li>
+      <li>TCS / Infosys</li>
+    </ul>
+
+    <h2>Career Opportunities</h2>
+    <ul>
+      <li>Software Engineer / Full-Stack Developer</li>
+      <li>Data Scientist / ML Engineer</li>
+      <li>Cloud / DevOps / SRE Engineer</li>
+      <li>Product Manager / Systems Architect</li>
+      <li>Higher studies (M.Tech, MS, PhD)</li>
+    </ul>
+  </main>
+
+  <footer><small>© 2025 Campus Connect</small></footer>
+
+  <script src="/api.js"></script>
+  <script src="/back.js"></script>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'college' && parts[1]) {
+        const rank = parts[1];
+        document.getElementById('back-link').href = '/college/' + encodeURIComponent(rank);
+        const p = await window.CampusAPI.getPlacementsByRank(rank).catch(() => null);
+        if (p && p.bySpecialization && p.bySpecialization.cse) {
+          const cse = p.bySpecialization.cse;
+          if (cse.avgPackage || cse.highestPackage) {
+            document.getElementById('packages').innerHTML = `<strong>Average Package:</strong> ${cse.avgPackage || 'N/A'}<br><strong>Highest Package:</strong> ${cse.highestPackage || 'N/A'}`;
+          }
+          if (Array.isArray(cse.topRecruiters) && cse.topRecruiters.length) {
+            document.getElementById('top-companies').innerHTML = cse.topRecruiters.map((x) => `<li>${x}</li>`).join('');
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/all", "destination": "/all.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/forgot", "destination": "/forgot.html" },
+    { "source": "/reset", "destination": "/reset.html" },
+    { "source": "/college/:rank/course/:slug/:spec", "destination": "/course/:slug/:spec.html" },
+    { "source": "/college/:rank/course/:slug", "destination": "/course/:slug/index.html" },
+    { "source": "/college/:rank", "destination": "/college.html" },
+    { "source": "/course/:slug/:spec", "destination": "/course/:slug/:spec.html" },
+    { "source": "/course/:slug", "destination": "/course/:slug/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

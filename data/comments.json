@@ -1,0 +1,27 @@
+{
+  "1": [
+    {
+      "id": "demo-1001",
+      "username": "rohan_cse",
+      "text": "Strong research culture, supportive faculty, and great placement opportunities across tech and core roles.",
+      "rating": 5,
+      "createdAt": "2025-12-16T12:46:52.115Z"
+    },
+    {
+      "id": "demo-1002",
+      "username": "ananya_ece",
+      "text": "Top-tier campus infrastructure in Kandi with active clubs and competitive peer group.",
+      "rating": 5,
+      "createdAt": "2025-12-23T13:24:50.216Z"
+    }
+  ],
+  "2": [
+    {
+      "id": "demo-2001",
+      "username": "karthik_it",
+      "text": "One of the strongest coding cultures in India with flexible curriculum and early research exposure.",
+      "rating": 5,
+      "createdAt": "2025-12-20T09:15:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>B.E / B.Tech — Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .course-wrap { max-width: 980px; margin: 28px auto; padding: 20px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+    .spec-card { background: var(--card, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 12px; padding: 18px; text-decoration: none; color: inherit; display: block; transition: transform .15s ease, box-shadow .15s ease; }
+    .spec-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .spec-card h3 { margin: 0 0 6px; color: var(--primary-dark, #1e293b); }
+    .spec-card p { margin: 0; font-size: 14px; color: var(--text-light, #64748b); }
+    .college-row { background: var(--card, #fff); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎓 Campus Connect</h1>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/all">All Colleges</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-wrap">
+    <a href="/" class="btn-link">← Back to Home</a>
+    <h1 style="margin-top:12px;">B.E / B.Tech — Engineering Programs</h1>
+    <p style="color:var(--text-light);">Explore popular undergraduate engineering specializations and Telangana colleges offering B.E / B.Tech degrees.</p>
+
+    <section style="margin-top:24px;">
+      <h2>Specializations</h2>
+      <div class="spec-grid">
+        <a class="spec-card" href="/course/be/cse">
+          <h3>💻 Computer Science (CSE)</h3>
+          <p>Algorithms, software engineering, AI/ML, cloud systems, and data science.</p>
+        </a>
+        <a class="spec-card" href="/course/be/ece">
+          <h3>📡 Electronics &amp; Comm. (ECE)</h3>
+          <p>Embedded systems, VLSI, signal processing, and communications.</p>
+        </a>
+        <a class="spec-card" href="/course/be/mechanical">
+          <h3>⚙️ Mechanical Engineering</h3>
+          <p>Design, manufacturing, thermal engineering, and robotics.</p>
+        </a>
+        <a class="spec-card" href="/course/be/civil">
+          <h3>🏗️ Civil Engineering</h3>
+          <p>Structural design, transportation, infrastructure, and construction.</p>
+        </a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px;">
+      <h2>Colleges Offering B.E / B.Tech</h2>
+      <div id="be-list" style="margin-top:12px;">Loading colleges...</div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 Campus Connect</small>
+  </footer>
+
+  <script src="/api.js"></script>
+  <script src="/back.js"></script>
+  <script>
+    (async function () {
+      const container = document.getElementById('be-list');
+      try {
+        const all = await window.CampusAPI.getColleges('');
+        const be = all
+          .filter((c) => (c.courses || []).some((x) => /b\.?\s*(e|tech)|btech/i.test(String(x))))
+          .sort((a, b) => (a.rank || 0) - (b.rank || 0));
+        if (!be.length) {
+          container.innerHTML = '<p style="color:var(--text-light);">No colleges found.</p>';
+          return;
+        }
+        container.innerHTML = be.map((c) => {
+          const avg = (c.placements && c.placements.avgPackage) || 'N/A';
+          const fees = c.annualFees || 'N/A';
+          const intake = c.intake || 'N/A';
+          return `
+            <div class="college-row">
+              <div>
+                <a href="/college/${encodeURIComponent(c.rank)}" style="font-weight:600;color:var(--primary);text-decoration:none;">#${c.rank} ${c.name}</a>
+                <div style="font-size:13px;color:var(--text-light);margin-top:4px;">${c.city || 'Telangana'} · Avg: ${avg} · Fees: ${fees} · Intake: ${intake}</div>
+              </div>
+              <a class="btn-link" href="/college/${encodeURIComponent(c.rank)}">View Profile</a>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = '<p style="color:var(--danger);">Unable to load colleges right now.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>

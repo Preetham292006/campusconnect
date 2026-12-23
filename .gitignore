@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build & framework outputs
+.next/
+dist/
+build/
+.vercel/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches
+**/__pycache__/
+**/*.pyc
+
+# Local databases & logs
+*.sqlite3
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Runtime / user-generated local data
+data/users.json
+data/outbox.json
+data/password_resets.json
+
+# Original local zip extraction backup (kept on disk only)
+MINI PROJECT(AI) (2) (1).zip11/
+
+.vercel

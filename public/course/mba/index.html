@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MBA — Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.course-card{max-width:900px;margin:28px auto;padding:24px;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px}.college-row{border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎓 Campus Connect</h1>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/all">All Colleges</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-card">
+    <a href="/" class="btn-link">← Back to Home</a>
+    <h1>MBA (Master of Business Administration)</h1>
+    <p style="color:var(--text-light);">A professional postgraduate degree focused on management, leadership, analytics, finance, and business strategy.</p>
+
+    <h2>Duration &amp; Eligibility</h2>
+    <ul>
+      <li><strong>Duration:</strong> Usually 2 years (4 semesters) full-time.</li>
+      <li><strong>Eligibility:</strong> Bachelor's degree in any discipline + CAT / MAT / XAT / CMAT / TG ICET score.</li>
+    </ul>
+
+    <h2>Popular Streams</h2>
+    <ul>
+      <li>Finance &amp; Investment Management</li>
+      <li>Marketing &amp; Brand Strategy</li>
+      <li>Business Analytics &amp; Operations</li>
+      <li>Human Resources (HR)</li>
+      <li>Entrepreneurship &amp; IT Management</li>
+    </ul>
+
+    <h2>Colleges Offering MBA</h2>
+    <div id="mba-list" style="margin-top:12px;">Loading colleges...</div>
+  </main>
+
+  <footer><small>© 2025 Campus Connect</small></footer>
+
+  <script src="/api.js"></script>
+  <script src="/back.js"></script>
+  <script>
+    (async function () {
+      const container = document.getElementById('mba-list');
+      try {
+        const all = await window.CampusAPI.getColleges('');
+        const list = all
+          .filter((c) => (c.courses || []).some((x) => /mba|management/i.test(String(x))))
+          .sort((a, b) => (a.rank || 0) - (b.rank || 0));
+        container.innerHTML = list.map((c) => `
+          <div class="college-row">
+            <div>
+              <a href="/college/${encodeURIComponent(c.rank)}" style="font-weight:600;color:var(--primary);text-decoration:none;">#${c.rank} ${c.name}</a>
+              <div style="font-size:13px;color:var(--text-light);">${c.city || 'Telangana'} · Avg: ${(c.placements && c.placements.avgPackage) || 'N/A'}</div>
+            </div>
+            <a class="btn-link" href="/college/${encodeURIComponent(c.rank)}">View Profile</a>
+          </div>
+        `).join('') || '<p style="color:var(--text-light);">Browse all colleges for management programs.</p>';
+      } catch (e) {
+        container.innerHTML = '<p style="color:var(--danger);">Unable to load colleges.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>

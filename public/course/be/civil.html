@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Civil Engineering — B.E / B.Tech — Campus Connect</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.course-card{max-width:900px;margin:28px auto;padding:24px;background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px}</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎓 Campus Connect</h1>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/all">All Colleges</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/signup">Sign Up</a>
+        <a href="/login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="course-card">
+    <a id="back-link" href="/course/be" class="btn-link">← Back to B.E / B.Tech</a>
+    <h1>Civil Engineering</h1>
+    <p style="color:var(--text-light);">Civil Engineering covers design, construction, and maintenance of infrastructure including buildings, bridges, roads, and water systems.</p>
+
+    <h2>Placement Highlights</h2>
+    <p id="placement-rate"><strong>Placement Rate (typical):</strong> 70%–90% depending on institute</p>
+    <p id="packages"><strong>Average Package:</strong> ₹3.5 LPA — ₹7 LPA<br><strong>Highest Package:</strong> ₹10 LPA — ₹18 LPA</p>
+
+    <h2>Top Recruiting Companies</h2>
+    <ul id="top-companies">
+      <li>L&amp;T Construction</li>
+      <li>Tata Projects</li>
+      <li>Shapoorji Pallonji</li>
+      <li>Siemens</li>
+      <li>Godrej</li>
+    </ul>
+
+    <h2>Career Opportunities</h2>
+    <ul>
+      <li>Site / Project Engineer</li>
+      <li>Structural Design Engineer</li>
+      <li>Construction Manager</li>
+      <li>Infrastructure &amp; Urban Planning Consultant</li>
+      <li>M.Tech / research in structural &amp; geotechnical domains</li>
+    </ul>
+  </main>
+
+  <footer><small>© 2025 Campus Connect</small></footer>
+
+  <script src="/api.js"></script>
+  <script src="/back.js"></script>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'college' && parts[1]) {
+        const rank = parts[1];
+        document.getElementById('back-link').href = '/college/' + encodeURIComponent(rank);
+        const p = await window.CampusAPI.getPlacementsByRank(rank).catch(() => null);
+        if (p && p.bySpecialization && p.bySpecialization.civil) {
+          const cv = p.bySpecialization.civil;
+          if (cv.avgPackage || cv.highestPackage) {
+            document.getElementById('packages').innerHTML = `<strong>Average Package:</strong> ${cv.avgPackage || 'N/A'}<br><strong>Highest Package:</strong> ${cv.highestPackage || 'N/A'}`;
+          }
+          if (Array.isArray(cv.topRecruiters) && cv.topRecruiters.length) {
+            document.getElementById('top-companies').innerHTML = cv.topRecruiters.map((x) => `<li>${x}</li>`).join('');
+          }
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

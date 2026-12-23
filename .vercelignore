@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+.env.*
+MINI PROJECT(AI) (2) (1).zip11
+data/users.json
+data/outbox.json
+data/password_resets.json
